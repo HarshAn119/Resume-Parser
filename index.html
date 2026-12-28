@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit Check — résumé vs job description</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Schibsted+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo"><span>Fit</span> Check</div>
+    <small>Your résumé and the job description are sent to our server and scored by an AI model.</small>
+  </header>
+
+  <h1>How well does your résumé fit the job?</h1>
+  <p class="lede">Add your résumé and paste the job description. You'll get a match score, what your résumé already covers, and what the posting asks for that your résumé doesn't show.</p>
+
+  <form id="form" novalidate>
+    <div class="field">
+      <label class="title" for="file">Résumé <span class="hint">PDF or DOCX, up to 10 MB</span></label>
+      <div class="drop" id="drop">
+        <svg class="doc-icon" viewBox="0 0 40 50" aria-hidden="true"><path d="M2 2h24l12 12v34H2z" fill="#fff" stroke="#18233A" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 2v12h12" fill="none" stroke="#18233A" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 26h22M9 32h22M9 38h14" stroke="#FFE14D" stroke-width="4"/></svg>
+        <strong id="drop-title">Drop your résumé here</strong>
+        <span class="sub" id="drop-sub">or click to choose a file</span>
+        <input id="file" type="file" accept=".pdf,.docx,.doc,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword">
+      </div>
+    </div>
+    <div class="field">
+      <label class="title" for="jd">Job description</label>
+      <textarea id="jd" placeholder="Paste the full job posting, including requirements and responsibilities."></textarea>
+    </div>
+    <div class="actions">
+      <button id="go" type="submit" disabled>Check match</button>
+      <span class="status" id="status" role="status" aria-live="polite">Add a résumé and a job description to start.</span>
+    </div>
+  </form>
+
+  <section id="result" hidden aria-labelledby="verdict">
+    <div class="score-row" id="score-row">
+      <div class="score" aria-hidden="true"><span id="score">0</span><sup>%</sup></div>
+      <div>
+        <p class="verdict" id="verdict"></p>
+        <p class="verdict-note" id="verdict-note"></p>
+        <div class="meter" aria-hidden="true"><i></i><i></i><i></i><span class="needle" id="needle"></span></div>
+        <div class="meter-labels" aria-hidden="true"><span>Weak</span><span>Partial</span><span>Strong</span></div>
+      </div>
+    </div>
+
+    <div class="terms">
+      <div>
+        <h2>Missing from your résumé</h2>
+        <p class="sub">What the posting asks for that your résumé doesn't show.</p>
+        <ul class="chips gap" id="missing"></ul>
+      </div>
+      <div>
+        <h2>Already covered</h2>
+        <p class="sub">What the posting asks for that your résumé already shows.</p>
+        <ul class="chips hit" id="matched"></ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>The score is an AI estimate, not a hiring decision. Use the gaps to tailor your résumé, then edit honestly.</footer>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
